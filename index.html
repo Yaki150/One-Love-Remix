@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY</title>
+    <link rel="stylesheet" href="One Love Remix.css">
+    <link rel="stylesheet" href="birthday-lock.css">
+    <link rel="stylesheet" href="pic.css">
+    <link rel="stylesheet" href="journey.css">
+    <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+    <!-- เพลงเล่นต่อเนื่อง -->
+    <audio id="bgm" src="music.mp3" loop></audio>
+    <script>
+        // เล่นเพลงเมื่อผู้ใช้คลิกที่หน้าเว็บครั้งแรก (SPA)
+        document.addEventListener('click', function playMusicOnce() {
+            var audio = document.getElementById('bgm');
+            if (audio.paused) {
+                audio.play();
+            }
+            document.removeEventListener('click', playMusicOnce);
+        });
+        // ป้องกันเล่นซ้ำซ้อนเมื่อ reload SPA
+        window.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('bgm');
+            if (!audio.paused) {
+                audio.play();
+            }
+        });
+    </script>
+    <!-- SPA Sections -->
+    <div id="spa-index" class="spa-section">
+        <div class="container">
+            <img src="hbd.png" alt="birthday" class="birthday-img">
+            <a href="#birthday-lock" class="next-btn">Next &rarr;</a>
+        </div>
+    </div>
+    <div id="spa-birthday-lock" class="spa-section">
+        <div class="birthday-lock-container">
+            <div class="photo-strip">
+                <img src="1.jpg" alt="photo1">
+                <img src="2.jpg" alt="photo2">
+                <img src="3.jpg" alt="photo3">
+                <img src="4.jpg" alt="photo4">
+            </div>
+            <div class="lock-panel">
+                <div class="lock-icon">🎀</div>
+                <h2 class="lock-title">Birthday's Lock</h2>
+                <div class="lock-label">วันเกิดวันแฟน</div>
+                <input type="password" class="lock-input" id="lockInput" placeholder=" " readonly>
+                <div class="lock-keypad">
+                    <button class="lock-key" data-num="1">1</button>
+                    <button class="lock-key" data-num="2">2</button>
+                    <button class="lock-key" data-num="3">3</button>
+                    <button class="lock-key" data-num="4">4</button>
+                    <button class="lock-key" data-num="5">5</button>
+                    <button class="lock-key" data-num="6">6</button>
+                    <button class="lock-key" data-num="7">7</button>
+                    <button class="lock-key" data-num="8">8</button>
+                    <button class="lock-key" data-num="9">9</button>
+                    <button class="lock-key empty"></button>
+                    <button class="lock-key" data-num="0">0</button>
+                    <button class="lock-key del" id="lockDel">🗑</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ques section removed per request -->
+    <div id="spa-pic" class="spa-section">
+        <div>
+            <h2 class="sweet-title">Sweet Moments</h2>
+            <div class="slider-container">
+                <div class="slider-wrap">
+                    <button class="slider-btn prev" id="prevBtn">&#8592;</button>
+                    <div class="slider" id="slider">
+                        <img src="1.jpg" class="slide" alt="moment1">
+                        <img src="2.jpg" class="slide" alt="moment2">
+                        <img src="3.jpg" class="slide" alt="moment3">
+                        <img src="4.jpg" class="slide" alt="moment4">
+                        <img src="5.jpg" class="slide" alt="moment5">
+                        <img src="6.jpg" class="slide" alt="moment6">
+                        <img src="7.jpg" class="slide" alt="moment7">
+                        <img src="8.jpg" class="slide" alt="moment8">
+                        <img src="9.jpg" class="slide" alt="moment9">
+                        <img src="10.jpg" class="slide" alt="moment10">
+                        <img src="11.jpg" class="slide" alt="moment11">
+                        <img src="12.jpg" class="slide" alt="moment12">
+                        <img src="13.jpg" class="slide" alt="moment13">
+                        <img src="14.jpg" class="slide" alt="moment14">
+                        <img src="15.jpg" class="slide" alt="moment15">
+                    </div>
+                    <button class="slider-btn next" id="nextBtn">&#8594;</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="modal">
+            <span class="close" id="closeModal">&times;</span>
+            <img class="modal-content" id="modalImg">
+        </div>
+        <a href="#journey" class="next-btn">Next &rarr;</a>
+    </div>
+    <div id="spa-journey" class="spa-section">
+        <a href="#pic" class="back-btn">&lt; Back</a>
+        <div class="journey-container">
+            <h2 class="journey-title">Happy Birthday Na I Ouan</h2>
+            <div class="journey-sub">17 Tee Dee Na</div>
+            <div class="journey-heart">❤️</div>
+            <div class="journey-img-wrap">
+                <img src="13.jpg" alt="journey" class="journey-img" id="journeyImg">
+            </div>
+            <div class="timer-box">
+                <div class="timer-item"><span id="years">00</span><div class="timer-label">Year</div></div>
+                <div class="timer-item"><span id="months">00</span><div class="timer-label">Month</div></div>
+                <div class="timer-item"><span id="days">00</span><div class="timer-label">Days</div></div>
+                <div class="timer-item"><span id="hours">00</span><div class="timer-label">Hours</div></div>
+                <div class="timer-item"><span id="minutes">00</span><div class="timer-label">Minutes</div></div>
+                <div class="timer-item"><span id="seconds">00</span><div class="timer-label">Seconds</div></div>
+            </div>
+            <div class="journey-desc">Me Kwam sung mak mak na<br>♥ love u na ♥</div>
+        </div>
+    </div>
+    <div id="spa-calendar" class="spa-section">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <span class="calendar-title">Our Love Year</span>
+                <span class="calendar-close" id="calendarClose">&times;</span>
+            </div>
+            <div class="calendar-grid">
+                <div class="calendar-cell"><img src="25.jpg" alt="January" class="calendar-img" data-month="January"><div class="calendar-label">January</div></div>
+                <div class="calendar-cell"><img src="2.jpg" alt="February" class="calendar-img" data-month="February"><div class="calendar-label">February</div></div>
+                <div class="calendar-cell"><img src="3.jpg" alt="March" class="calendar-img" data-month="March"><div class="calendar-label">March</div></div>
+                <div class="calendar-cell"><img src="30.jpg" alt="April" class="calendar-img" data-month="April"><div class="calendar-label">April</div></div>
+                <div class="calendar-cell"><img src="5.jpg" alt="May" class="calendar-img" data-month="May"><div class="calendar-label">May</div></div>
+                <div class="calendar-cell"><img src="6.jpg" alt="June" class="calendar-img" data-month="June"><div class="calendar-label">June</div></div>
+                <div class="calendar-cell"><img src="27.jpg" alt="July" class="calendar-img" data-month="July"><div class="calendar-label">July</div></div>
+                <div class="calendar-cell"><img src="29.jpg" alt="August" class="calendar-img" data-month="August"><div class="calendar-label">August</div></div>
+                <div class="calendar-cell"><img src="28.jpg" alt="September" class="calendar-img" data-month="September"><div class="calendar-label">September</div></div>
+                <div class="calendar-cell"><img src="26.jpg" alt="October" class="calendar-img" data-month="October"><div class="calendar-label">October</div></div>
+            </div>
+        </div>
+        <div class="calendar-modal" id="calendarModal">
+            <span class="calendar-modal-close" id="calendarModalClose">&times;</span>
+            <img class="calendar-modal-img" id="calendarModalImg">
+            <div class="calendar-modal-label" id="calendarModalLabel"></div>
+        </div>
+        <a href="#MessageLove" class="next-btn">Next &rarr;</a>
+    </div>
+        <!-- Message Love Section (SPA) -->
+        <div id="spa-MessageLove" class="spa-section">
+            <div>
+                <div class="msgbox">
+                    <div class="msgbox-title">Read Me! Read Me!, please!</div>
+                    <div class="envelope closed" id="envelope">
+                        <img src="Envelope.png" alt="Envelope" class="envelope-img">
+                        <div class="heart">❤</div>
+                    </div>
+                    <button class="read-btn" id="readBtn">❤ Read Me</button>
+                    <div class="msgbox-controls">
+                        <button id="messageBtn" class="msgbtn">★ Message</button>
+                        <div id="messagePopup" class="popup message-popup">
+                            <div class="popup-title">Message</div>
+                            <div class="popup-panel">
+                                <div class="popup-author">จากก้อง</div>
+                                <div class="popup-body">ขอให้มินนี่มีความสุขมากๆ<br>สุขภาพร่างกายแข็งแรงไม่มีโรคภัยไข้เจ็บ<br>และขอให้ประสบความสำเร็จในทุกด้านที่ต้องการนะ</div>
+                            </div>
+                            <button id="closeMessage" class="close-btn">✖ Close</button>
+                        </div>
+                        <button id="memoriesBtn" class="msgbtn">🖼️ Memories</button>
+                        <button id="musicBtn" class="msgbtn">🎵 Music</button>
+                    </div>
+                    <div id="musicPopup" class="popup music-popup">
+                        <div class="popup-title">Music</div>
+                        <div class="popup-panel">
+                            <div class="popup-track-title">Happy Birthday</div>
+                            <div class="popup-record-wrap">
+                                <img id="recordImg" src="13.jpg" alt="Record">
+                            </div>
+                            <audio id="audioPlayer" controls>
+                                <source src="music1.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                        <button id="closeMusic" class="close-btn">✖ Close</button>
+                    </div>
+                    <div id="memoriesPopup" class="popup memories-popup">
+                        <div class="popup-title">Memories</div>
+                        <div class="popup-panel">
+                            <div class="popup-author">Sweetest Memory</div>
+                            <img src="6.jpg" alt="Envelope" class="envelope-img">
+                            <div class="popup-body">
+                                <center>เค้าขอบคุณเธอนะคะที่เรายังอยู่ด้วยกันไม่ว่าจะมีทะเลาะกันบ้างจะยิ้มหัวเราะ เค้ามีความสุขมากๆ และเค้ายังรู้สึกโชคดีเสมอที่ได้เจอเทอ เทอเป็นคนดีมากๆสำหรับเค้าเค้า เธอทำให้เค้าได้ทุกอย่างไม่ว่าจะเรื่องอะไรเค้าขอบคุณเทอจริงๆนะคะ และเค้ารู้สึกโชคดีมากๆที่ได้เทอเป็นแฟน อยากจะขอให้เธออยู่กับเค้าไปนานๆ อย่าพึ่งเบื่อกันเลยนะ เค้ายังอยากมีเธออยู่ข้างๆ และเธอคือคนที่เค้าอยากจะพัฒนาตัวเองให้ดีขึ้นในหลายๆด้านนะ ขอโทษนะสำหรับบ้างเรื่องที่เค้าอาจจะไม่เข้าใจเธอบ้างหรือละเลยเธอบ้างเค้าขอโทษจริงๆ แล้วเค้าจะปรับปรุงตัวนะคะ เค้ารักอ้วนนะ</center>
+                            </div>
+                        </div>
+                        <button id="closeMemories" class="close-btn">✖ Close</button>
+                    </div>
+                    <div class="letter-content" id="letterContent">
+                        <div class="popup-title">I LOVE YOU !</div>
+                        <div class="paper">
+                            <div class="paper-title">Happy Birthday</div>
+                            <div class="paper-body">
+                                สุขสันต์วันเกิดนะคะ เค้าขอให้ตัวเองมีความสุขมากๆ สุขภาพร่างกายแข็งแรง อยู่กับเค้าไปนานๆ วันนี้เป็นวันพิเศษของเธอ แต่สำหรับเค้า เธอพิเศษในทุกๆ วันนะ ถึงวันเกิดจะมีปีละครั้ง แต่ทุกๆ ครั้งของทุกๆ ปี จะมีเค้าอยู่ข้างๆ เสมอ เค้ารักเธอนะ ขอบคุณที่เกิดมาให้เค้าได้รัก ขอบคุณที่เป็นรอยยิ้ม เป็นความสุขให้กันในทุกๆ วัน เค้าจะบอกว่าไม่ว่าจะเรื่องอะไร เธอผ่านมาได้ เธอเก่งมากๆแล้วนะคะ แล้วเค้าจะอยู่รอดูเธอสำเร็จนะคะ แก้มบุ๋มรักมินนี่นะ
+                            </div>
+                        </div>
+                        <button class="close-btn" id="closeBtn">✖ Close</button>
+                    </div>
+                    <a href="#index" class="next-btn">Back to Start</a>
+                </div>
+            </div>
+        </div>
+            <!-- slider centering + buttons -->
+      <script>
+    const slides = document.querySelectorAll('.slide');
+    const slider = document.getElementById('slider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+    function showSlide(idx) {
+      slides.forEach((img, i) => {
+        img.style.transform = `translateX(${(i-idx)*40}%) rotate(${(i-idx)*-6}deg)`;
+        img.style.zIndex = i === idx ? 2 : 1;
+        img.style.opacity = Math.abs(i-idx) > 2 ? 0 : 1;
+        img.style.cursor = 'pointer';
+      });
+    }
+    showSlide(current);
+    prevBtn.onclick = () => {
+      current = (current-1+slides.length)%slides.length;
+      showSlide(current);
+    };
+    nextBtn.onclick = () => {
+      current = (current+1)%slides.length;
+      showSlide(current);
+    };
+    // modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const closeModal = document.getElementById('closeModal');
+    slides.forEach((img) => {
+      img.onclick = () => {
+        modal.style.display = 'block';
+        modalImg.src = img.src;
+      };
+    });
+    closeModal.onclick = () => {
+      modal.style.display = 'none';
+    };
+    window.onclick = (e) => {
+      if(e.target === modal) modal.style.display = 'none';
+    };
+  </script>
+            <script src="spa-main.js"></script>
+        <!-- Message Love SPA section logic -->
+        <script>
+        function setupMessageLoveSection() {
+            // Only run once per SPA navigation
+            if (window._msgLoveSetup) return;
+            window._msgLoveSetup = true;
+            // Message popup logic
+            const messageBtn = document.getElementById('messageBtn');
+            const messagePopup = document.getElementById('messagePopup');
+            const closeMessage = document.getElementById('closeMessage');
+            if (messageBtn && messagePopup && closeMessage) {
+                messageBtn.addEventListener('click', function() {
+                    messagePopup.style.display = 'flex';
+                });
+                closeMessage.addEventListener('click', function() {
+                    messagePopup.style.display = 'none';
+                });
+            }
+            // Music popup logic
+            const musicBtn = document.getElementById('musicBtn');
+            const musicPopup = document.getElementById('musicPopup');
+            const closeMusic = document.getElementById('closeMusic');
+            if (musicBtn && musicPopup && closeMusic) {
+                musicBtn.addEventListener('click', function() {
+                    musicPopup.style.display = 'flex';
+                    // Pause background music
+                    var bgm = document.getElementById('bgm');
+                    if (bgm && !bgm.paused) {
+                        bgm.pause();
+                    }
+                });
+                closeMusic.addEventListener('click', function() {
+                    musicPopup.style.display = 'none';
+                    const audio = document.getElementById('audioPlayer');
+                    if(audio) { audio.pause(); audio.currentTime = 0; }
+                });
+            }
+            // Memories popup logic
+            const memoriesBtn = document.getElementById('memoriesBtn');
+            const memoriesPopup = document.getElementById('memoriesPopup');
+            const closeMemories = document.getElementById('closeMemories');
+            if (memoriesBtn && memoriesPopup && closeMemories) {
+                memoriesBtn.addEventListener('click', function() {
+                    memoriesPopup.style.display = 'flex';
+                });
+                closeMemories.addEventListener('click', function() {
+                    memoriesPopup.style.display = 'none';
+                });
+            }
+            // Envelope popup logic
+            const envelope = document.getElementById('envelope');
+            const readBtn = document.getElementById('readBtn');
+            const letterContent = document.getElementById('letterContent');
+            const closeBtn = document.getElementById('closeBtn');
+            function openLetter() {
+                envelope.classList.remove('closed');
+                envelope.classList.add('opened');
+                letterContent.style.display = 'flex';
+                readBtn.style.display = 'none';
+            }
+            function closeLetter() {
+                envelope.classList.remove('opened');
+                envelope.classList.add('closed');
+                letterContent.style.display = 'none';
+                readBtn.style.display = '';
+            }
+            if (readBtn && envelope && letterContent && closeBtn) {
+                readBtn.addEventListener('click', openLetter);
+                envelope.addEventListener('click', openLetter);
+                closeBtn.addEventListener('click', closeLetter);
+            }
+        }
+    </script>
+</body>
+</html>

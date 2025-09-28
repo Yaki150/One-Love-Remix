@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Year</title>
+  <link rel="stylesheet" href="calendar.css">
+</head>
+<body class="calendar-bg">
+  <div class="calendar-container">
+    <div class="calendar-header">
+      <span class="calendar-title">Our Love Year</span>
+      <span class="calendar-close" id="calendarClose">&times;</span>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-cell"><img src="13.jpg" alt="January" class="calendar-img" data-month="January"><div class="calendar-label">January</div></div>
+      <div class="calendar-cell"><img src="15.jpg" alt="February" class="calendar-img" data-month="February"><div class="calendar-label">February</div></div>
+      <div class="calendar-cell"><img src="12.jpg" alt="March" class="calendar-img" data-month="March"><div class="calendar-label">March</div></div>
+      <div class="calendar-cell"><img src="11.jpg" alt="April" class="calendar-img" data-month="April"><div class="calendar-label">April</div></div>
+      <div class="calendar-cell"><img src="10.jpg" alt="May" class="calendar-img" data-month="May"><div class="calendar-label">May</div></div>
+      <div class="calendar-cell"><img src="9.jpg" alt="June" class="calendar-img" data-month="June"><div class="calendar-label">June</div></div>
+      <div class="calendar-cell"><img src="16.jpg" alt="July" class="calendar-img" data-month="July"><div class="calendar-label">July</div></div>
+      <div class="calendar-cell"><img src="17.jpg" alt="August" class="calendar-img" data-month="August"><div class="calendar-label">August</div></div>
+      <div class="calendar-cell"><img src="18.jpg" alt="September" class="calendar-img" data-month="September"><div class="calendar-label">September</div></div>
+      <div class="calendar-cell"><img src="19.jpg" alt="October" class="calendar-img" data-month="October"><div class="calendar-label">October</div></div>
+    </div>
+  </div>
+  <div class="calendar-modal" id="calendarModal">
+    <span class="calendar-modal-close" id="calendarModalClose">&times;</span>
+    <img class="calendar-modal-img" id="calendarModalImg">
+    <div class="calendar-modal-label" id="calendarModalLabel"></div>
+  </div>
+  <script>
+    // Modal logic
+    const imgs = document.querySelectorAll('.calendar-img');
+    const modal = document.getElementById('calendarModal');
+    const modalImg = document.getElementById('calendarModalImg');
+    const modalLabel = document.getElementById('calendarModalLabel');
+    const modalClose = document.getElementById('calendarModalClose');
+    imgs.forEach(img => {
+      img.onclick = () => {
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+        modalLabel.textContent = img.dataset.month;
+      };
+    });
+    modalClose.onclick = () => { modal.style.display = 'none'; };
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+    // Optional: close button for calendar
+    const calendarClose = document.getElementById('calendarClose');
+    if(calendarClose) calendarClose.onclick = () => window.history.back();
+  </script>
+  <a href="Message Love.html" class="next-btn">Next &rarr;</a>
+</body>
+</html>

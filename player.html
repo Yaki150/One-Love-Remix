@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Player</title>
+  <style>
+    body { margin:0; background:transparent; }
+    audio { display:none; }
+  </style>
+</head>
+<body>
+  <audio id="bgm" src="music.mp3" autoplay loop></audio>
+  <script>
+    // เล่นเพลงเมื่อผู้ใช้คลิกที่หน้าเว็บครั้งแรก (ถ้ายังไม่ได้เล่น)
+    document.addEventListener('click', function playMusicOnce() {
+      var audio = document.getElementById('bgm');
+      if (audio.paused) {
+        audio.play();
+      }
+      document.removeEventListener('click', playMusicOnce);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Journey</title>
+  <link rel="stylesheet" href="journey.css">
+</head>
+<body class="journey-bg">
+  <a href="pic.html" class="back-btn">&lt; Back</a>
+  <div class="journey-container">
+    <h2 class="journey-title">Happy Birthday Na I Ouan</h2>
+    <div class="journey-sub">17 Tee Dee Na</div>
+    <div class="journey-heart">❤️</div>
+    <div class="journey-img-wrap">
+      <img src="2.jpg" alt="journey" class="journey-img" id="journeyImg">
+    </div>
+    <div class="timer-box">
+      <div class="timer-item"><span id="years">00</span><div class="timer-label">Year</div></div>
+      <div class="timer-item"><span id="months">00</span><div class="timer-label">Month</div></div>
+      <div class="timer-item"><span id="days">00</span><div class="timer-label">Days</div></div>
+      <div class="timer-item"><span id="hours">00</span><div class="timer-label">Hours</div></div>
+      <div class="timer-item"><span id="minutes">00</span><div class="timer-label">Minutes</div></div>
+      <div class="timer-item"><span id="seconds">00</span><div class="timer-label">Seconds</div></div>
+    </div>
+    <div class="journey-desc">Me Kwam sung mak mak na<br>♥ love u na ♥</div>
+  </div>
+  <script>
+  // กำหนดวันเกิด (ปี, เดือน-1, วัน, ชั่วโมง, นาที, วินาที)
+  const startDate = new Date(2008, 9, 2, 0, 0, 0); // 2 ต.ค. 2008
+    function updateTimer() {
+      const now = new Date();
+      let diff = now - startDate;
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
+      if(seconds < 0) { seconds += 60; minutes--; }
+      if(minutes < 0) { minutes += 60; hours--; }
+      if(hours < 0) { hours += 24; days--; }
+      if(days < 0) {
+        months--;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if(months < 0) { months += 12; years--; }
+      document.getElementById('years').textContent = years.toString().padStart(2,'0');
+      document.getElementById('months').textContent = months.toString().padStart(2,'0');
+      document.getElementById('days').textContent = days.toString().padStart(2,'0');
+      document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2,'0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2,'0');
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+    // คลิกที่รูปไปอีกหน้า
+    document.getElementById('journeyImg').onclick = function() {
+      window.location.href = 'calendar.html';
+    };
+  </script>
+</body>
+</html>

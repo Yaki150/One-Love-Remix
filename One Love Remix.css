@@ -1,0 +1,729 @@
+.next-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  background: #ffb6d5;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 2px 8px rgba(255,105,180,0.18);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 100;
+}
+.next-btn:hover {
+    background: #ff69b4;
+    transform: scale(1.05);
+}
+
+.body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+#star-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+}
+.container {
+  min-height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', 'Noto Sans Thai', Arial, sans-serif;
+  position: relative;
+  z-index: 1;
+}
+.title {
+  margin-bottom: 16px;
+  font-size: 2rem;
+  text-align: center;
+  color: #ff69b4;
+}
+.code-circles {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.circle {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ff69b4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px;
+  font-size: 1.5rem;
+  color: #ff69b4;
+  background: #222;
+  transition: border-color 0.2s;
+}
+.circle.wrong {
+  border-color: #ff3333;
+  background: #400;
+  color: #fff;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+  width: 240px;
+  margin: 0 auto;
+}
+.key {
+  padding: 16px;
+  background: #222;
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  color: #ff69b4;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.key:hover {
+  background: #ff69b4;
+  color: #222;
+}
+.key.zero {
+  grid-column: 2 / span 1;
+  grid-row: 4;
+  justify-self: center;
+  padding: 16px;
+  background: #222;
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  color: #ff69b4;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.key.zero:hover {
+  background: #ff69b4;
+  color: #222;
+}
+.key.del {
+  grid-column: 3 / span 1;
+  grid-row: 4;
+  background: #ff69b4;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 0 8px #ff69b4;
+  transition: background 0.2s, color 0.2s;
+}
+.key.del:hover {
+  background: #fff;
+  color: #ff69b4;
+  border: 2px solid #ff69b4;
+}
+
+.question-bg {
+  background: #ffe4ef;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.question-card {
+  background: #fff;
+  border: 3px solid #ff69b4;
+  border-radius: 20px;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 4px 24px rgba(255,105,180,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 340px;
+}
+.question-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.heart {
+  font-size: 1.5rem;
+}
+.cat-img img {
+  width: 120px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.question-btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* Added from index.html inline <style> */
+.spa-section { display: none; }
+.spa-section.active { display: flex !important; }
+#spa-ques.spa-section.active {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+}
+
+/* hide background music element (was inline) */
+#bgm { display: none; }
+
+/* MessageLove section styles (moved from inline attributes) */
+#spa-MessageLove {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #ffe6f0;
+}
+#spa-MessageLove .msgbox {
+    background: #ffb6c1;
+    border-radius: 22px;
+    box-shadow: 0 4px 24px #e88ca7;
+    padding: 32px;
+    width: 350px;
+    text-align: center;
+    position: relative;
+    margin: 0 auto;
+}
+#spa-MessageLove .msgbox .envelope {
+    width: 210px;
+    height: 140px;
+    margin: 0 auto 16px auto;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    background: #fff;
+    border-radius: 16px;
+    border: 3px dashed #ff4d6d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#spa-MessageLove .msgbox .envelope .envelope-img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    z-index: 1;
+}
+#spa-MessageLove .msgbox .heart {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%,-50%);
+    width: 60px;
+    height: 60px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: #fff;
+    box-shadow: 0 2px 8px #e88ca7;
+}
+.read-btn {
+    margin: 18px 0 0 0;
+    padding: 10px 32px;
+    background: #ff4d6d;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #e88ca7;
+    transition: background 0.2s;
+}
+#spa-MessageLove .controls { display:flex; justify-content:space-between; margin-top:22px; gap:10px; }
+#spa-MessageLove .controls button { flex:1; padding:8px 0; background:#fff; color:#ff4d6d; border:none; border-radius:16px; font-size:1rem; font-weight:bold; box-shadow:0 1px 4px #e88ca7; cursor:pointer; }
+
+/* Enhanced Read Me button (MessageLove) */
+#spa-MessageLove .read-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;                 /* space between heart and text */
+  padding: 12px 28px;
+  background: linear-gradient(180deg, #ff6ea1 0%, #ff4d6d 100%);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 36px;
+  box-shadow: 0 10px 30px rgba(255,77,109,0.18), inset 0 -4px 10px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  user-select: none;
+  outline: none;
+}
+
+/* small heart/icon styling inside button (if using plain text heart) */
+#spa-MessageLove .read-btn .heart-icon {
+  display:inline-block;
+  width:20px;
+  height:20px;
+  line-height:20px;
+  text-align:center;
+  font-size:1.05rem;
+  transform: translateY(-1px);
+}
+
+/* hover / focus / active */
+#spa-MessageLove .read-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.03);
+  box-shadow: 0 16px 40px rgba(255,77,109,0.22), inset 0 -6px 14px rgba(0,0,0,0.06);
+}
+#spa-MessageLove .read-btn:active {
+  transform: translateY(-1px) scale(.995);
+  box-shadow: 0 8px 20px rgba(255,77,109,0.16), inset 0 -3px 8px rgba(0,0,0,0.04);
+}
+#spa-MessageLove .read-btn:focus {
+  box-shadow: 0 10px 30px rgba(255,77,109,0.22), 0 0 0 4px rgba(255,105,180,0.12);
+}
+
+/* responsive: slightly smaller on small screens */
+@media (max-width:420px) {
+  #spa-MessageLove .read-btn {
+    padding: 10px 20px;
+    font-size: 1.02rem;
+    gap: 8px;
+  }
+  #spa-MessageLove .read-btn .heart-icon { width:18px; height:18px; font-size:0.95rem; }
+}
+
+/* Popups and overlays (moved from inline) */
+#messagePopup, #musicPopup, #memoriesPopup, .letter-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,182,193,0.98);
+    border-radius: 22px;
+    z-index: 20;
+    animation: fadeIn 0.7s;
+}
+#messagePopup .panel, #musicPopup .panel, #memoriesPopup .panel, .letter-content .paper {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #e88ca7;
+    padding: 24px 18px 18px 18px;
+    margin-bottom: 12px;
+    width: 90%;
+    min-height: 80px;
+    text-align: center;
+    font-size: 1.05rem;
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#messagePopup .close-btn, #musicPopup .close-btn, #memoriesPopup .close-btn, .letter-content .close-btn {
+    margin-top: 8px;
+    padding: 8px 28px;
+    background: #ff4d6d;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #e88ca7;
+    transition: background 0.2s;
+}
+
+#memoriesPopup { height: 100%; }
+#memoriesPopup .envelope-img { width: 50%; height: 40%; object-fit: contain; z-index: 1; }
+
+/* Music popup record image animation */
+#recordImg {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 6px solid #ffb6c1;
+    box-shadow: 0 2px 8px #e88ca7;
+    margin-bottom: 12px;
+    animation: spinRecord 3s linear infinite;
+    object-fit: cover;
+}
+
+/* Letter paper style */
+.letter-content .paper { background:#fff; border-radius:10px; box-shadow:0 2px 8px #e88ca7; padding:24px 18px 18px 18px; margin-bottom:12px; width:90%; min-height:180px; text-align:left; font-size:1.00rem; position:relative; z-index:4; transform:rotate(-3deg); }
+
+/* Animations */
+@keyframes spinRecord {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Center heading and slider layout */
+.sweet-title {
+  text-align: center;
+  margin: 32px auto;
+  color: #ff1970;
+  font-weight: 700;
+  font-size: 1.7rem;
+}
+
+.slider-container {
+  position: relative;
+  width: 340px;
+  height: 480px;
+  margin: 0 auto 18px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 320px;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 8px 32px rgba(255,105,180,0.18), 0 0 12px #ffb6d5;
+  background: #fff;
+  transition: transform 0.5s cubic-bezier(.7,.2,.3,1), opacity 0.3s;
+  border: 4px solid #fff0fa;
+  cursor: pointer;
+}
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff0fa;
+  color: #d6006e;
+  border: 2px solid #ffb6d5;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(255,105,180,0.10);
+  transition: background 0.18s, color 0.18s;
+}
+.slider-btn:hover {
+  background: #ffb6d5;
+  color: #fff;
+}
+.prev {
+  left: -60px;
+}
+.next {
+  right: -60px;
+}
+.caption {
+  color: #d6006e;
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.7);
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  display: block;
+  margin: 0 auto;
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px #ffb6d5;
+  background: #fff;
+}
+.close {
+  position: absolute;
+  top: 32px;
+  right: 48px;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1100;
+  text-shadow: 0 0 8px #ff69b4;
+}
+@media (max-width: 600px) {
+  .slider-container {
+    width: 98vw;
+    height: 60vw;
+    min-height: 320px;
+  }
+  .slide {
+    width: 92vw;
+    height: 58vw;
+    min-height: 220px;
+  }
+  .prev { left: 0; }
+  .next { right: 0; }
+}
+
+.next-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  background: #ffb6d5;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 2px 8px rgba(255,105,180,0.18);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 100;
+}
+.next-btn:hover {
+    background: #ff69b4;
+    transform: scale(1.05);
+}
+
+/* Ensure spa-pic content is centered */
+#spa-pic.spa-section.active {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 32px 12px;
+}
+
+/* make sure slider block is centered horizontally */
+#spa-pic .slider-container,
+#spa-pic .slider-wrap,
+#spa-pic .slider {
+  margin: 0 auto;
+}
+
+/* small tweak to title spacing on that page */
+#spa-pic .sweet-title {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Responsive tweaks */
+@media (max-width: 700px) {
+  .slider { --slide-w: 140px; --gap: 8px; }
+  .slider-btn.prev { left: calc(50% - (var(--slide-w) / 2) - (var(--gap) / 2)); }
+  .slider-btn.next { left: calc(50% + (var(--slide-w) / 2) + (var(--gap) / 2)); }
+}
+
+/* MessageLove button styles */
+#spa-MessageLove .msgbox-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* unified button style for Message / Memories / Music */
+#spa-MessageLove .msgbox-controls .msgbtn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg,#fff 0%, #fffafc 100%);
+  color: #d6006e;
+  border: 2px solid #ffd6e6;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255,105,180,0.10);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+  user-select: none;
+}
+
+/* hover / active / focus states */
+#spa-MessageLove .msgbox-controls .msgbtn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg,#ff6ea1 0%, #ff4d6d 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(255,77,109,0.18);
+}
+#spa-MessageLove .msgbox-controls .msgbtn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(255,77,109,0.14);
+}
+#spa-MessageLove .msgbox-controls .msgbtn:focus {
+  outline: 3px solid rgba(255,105,180,0.18);
+  outline-offset: 3px;
+}
+
+/* small icon tweak if buttons include emoji/text icons */
+#spa-MessageLove .msgbox-controls .msgbtn span,
+#spa-MessageLove .msgbox-controls .msgbtn i {
+  line-height: 1;
+  display: inline-block;
+}
+
+/* ensure spacing on very small screens */
+@media (max-width:420px){
+  #spa-MessageLove .msgbox-controls { gap:8px; }
+  #spa-MessageLove .msgbox-controls .msgbtn { padding:8px 8px; font-size:0.95rem; }
+}
+
+/* Message popup visual polish */
+#messagePopup.message-popup,
+#messagePopup.popup,
+#spa-MessageLove .message-popup {
+  display: none; /* kept controlled by JS */
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* panel inside popup (override older .panel rules with clearer naming) */
+#messagePopup .popup-panel,
+#spa-MessageLove .popup-panel {
+  width: 360px;
+  max-width: 92%;
+  background: linear-gradient(180deg, #fff 0%, #fffaf6 100%);
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 18px 50px rgba(214, 56, 102, 0.18), 0 6px 18px rgba(0,0,0,0.06);
+  border: 1px solid rgba(255,105,180,0.08);
+  text-align: center;
+  transform-origin: center;
+  animation: popupIn .28s ease;
+}
+
+/* popup title */
+#messagePopup .popup-title,
+#spa-MessageLove .popup-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #c70055;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+/* author */
+#messagePopup .popup-author,
+#spa-MessageLove .popup-author {
+  font-weight: 700;
+  color: #b0004a;
+  margin-bottom: 6px;
+}
+
+/* message content */
+#messagePopup .popup-body,
+#spa-MessageLove .popup-body {
+  color: #222;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+  margin: 6px 0 12px;
+  white-space: pre-wrap;
+}
+
+/* Close button inside popup */
+#messagePopup .close-btn,
+#spa-MessageLove .close-btn {
+  display: inline-block;
+  background: linear-gradient(180deg,#ff5c8d 0%, #d6006e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 26px;
+  padding: 10px 28px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(214,56,102,0.18);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  margin-top: 12px;
+}
+
+/* Close button hover/focus */
+#messagePopup .close-btn:hover,
+#spa-MessageLove .close-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+  box-shadow: 0 18px 44px rgba(214,56,102,0.22);
+}
+
+/* Make overlay less flat on mobile */
+@media (max-width:420px) {
+  #messagePopup .popup-panel,
+  #spa-MessageLove .popup-panel {
+    padding: 16px;
+    width: 94%;
+  }
+  #messagePopup .popup-title { font-size: 1.05rem; }
+  #messagePopup .popup-body { font-size: 0.98rem; }
+}
+
+/* small animation */
+@keyframes popupIn {
+  from { transform: translateY(6px) scale(.985); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Slightly dim the background behind popup to improve contrast */
+#messagePopup,
+#spa-MessageLove .popup {
+  /* existing overlay color is pink-ish; we keep it but add backdrop blur for depth */
+  backdrop-filter: blur(4px) saturate(1.05);
+}
+
+/* Ensure read-btn stays visible (in case popup open) */
+#spa-MessageLove .read-btn {
+  z-index: 5;
+}

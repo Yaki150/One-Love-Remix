@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Message</title>
+  <link rel="stylesheet" href="Message Love.css">
+</head>
+<body>
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffe6f0;">
+    <div class="msgbox" style="background:#ffb6c1;border-radius:22px;box-shadow:0 4px 24px #e88ca7;padding:32px 32px 24px 32px;width:350px;text-align:center;position:relative;">
+      <div style="font-size:1.4rem;font-weight:bold;margin-bottom:12px;color:#fff;letter-spacing:1px;">Read Me! Read Me!, please!</div>
+      <div class="envelope closed" id="envelope" style="width:210px;height:140px;margin:0 auto 16px auto;position:relative;cursor:pointer;transition:transform 0.3s;background:#fff;border-radius:16px;border:3px dashed #ff4d6d;display:flex;align-items:center;justify-content:center;">
+        <img src="Envelope.png" alt="Envelope" class="envelope-img" style="width:90%;height:90%;object-fit:contain;z-index:1;">
+        <div class="heart" style="position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:60px;height:60px;background:#ff4d6d;border-radius:50%;z-index:2;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#fff;box-shadow:0 2px 8px #e88ca7;">❤</div>
+      </div>
+      <button class="read-btn" id="readBtn" style="margin:18px 0 0 0;padding:10px 32px;background:#ff4d6d;color:#fff;border:none;border-radius:24px;font-size:1.2rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e88ca7;transition:background 0.2s;">❤ Read Me</button>
+      <div style="display:flex;justify-content:space-between;margin-top:22px;gap:10px;">
+  <button id="messageBtn" style="flex:1;padding:8px 0;background:#fff;color:#ff4d6d;border:none;border-radius:16px;font-size:1rem;font-weight:bold;box-shadow:0 1px 4px #e88ca7;cursor:pointer;">★ Message</button>
+      <!-- Message Popup -->
+      <div id="messagePopup" style="display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(255,182,193,0.98);border-radius:22px;z-index:23;animation:fadeIn 0.7s;">
+        <div style="font-size:1.3rem;font-weight:bold;text-align:center;margin-bottom:8px;color:#ff4d6d;">Message</div>
+        <div style="background:#fff;border-radius:10px;box-shadow:0 2px 8px #e88ca7;padding:24px 18px 18px 18px;margin-bottom:12px;width:90%;min-height:80px;text-align:center;font-size:1.05rem;position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;">
+          <div style="font-weight:bold;font-size:1.1rem;margin-bottom:6px;">จากก้อง</div>
+          <div style="line-height:1.6;">ขอให้มินนี่มีความสุขมากๆ<br>สุขภาพร่างกายแข็งแรงไม่มีโรคภัยไข้เจ็บ<br>และขอให้ประสบความสำเร็จในทุกด้านที่ต้องการนะ</div>
+        </div>
+        <button id="closeMessage" style="margin-top:8px;padding:8px 28px;background:#ff4d6d;color:#fff;border:none;border-radius:20px;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e88ca7;transition:background 0.2s;">✖ Close</button>
+      </div>
+        <button id="memoriesBtn" style="flex:1;padding:8px 0;background:#fff;color:#ff4d6d;border:none;border-radius:16px;font-size:1rem;font-weight:bold;box-shadow:0 1px 4px #e88ca7;cursor:pointer;">🖼️ Memories</button>
+  <button id="musicBtn" style="flex:1;padding:8px 0;background:#fff;color:#ff4d6d;border:none;border-radius:16px;font-size:1rem;font-weight:bold;box-shadow:0 1px 4px #e88ca7;cursor:pointer;">🎵 Music</button>
+      </div>
+  <!-- Memories Popup -->
+      <!-- Music Popup -->
+      <div id="musicPopup" style="display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(255,182,193,0.98);border-radius:22px;z-index:21;animation:fadeIn 0.7s;">
+        <div style="font-size:1.3rem;font-weight:bold;text-align:center;margin-bottom:8px;color:#ff4d6d;">Music</div>
+        <div style="background:#fff;border-radius:10px;box-shadow:0 2px 8px #e88ca7;padding:24px 18px 18px 18px;margin-bottom:12px;width:90%;min-height:80px;text-align:center;font-size:1.05rem;position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;">
+          <div style="font-weight:bold;font-size:1.1rem;margin-bottom:6px;">Happy Birthday</div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <img id="recordImg" src="13.jpg" alt="Record" style="width:110px;height:110px;border-radius:50%;border:6px solid #ffb6c1;box-shadow:0 2px 8px #e88ca7;margin-bottom:12px;animation:spinRecord 3s linear infinite;object-fit:cover;">
+          </div>
+          <audio id="audioPlayer" controls style="width:90%;outline:none;">
+            <source src="music1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+  <style>
+    @keyframes spinRecord {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+        <button id="closeMusic" style="margin-top:8px;padding:8px 28px;background:#ff4d6d;color:#fff;border:none;border-radius:20px;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e88ca7;transition:background 0.2s;">✖ Close</button>
+      </div>
+      <div id="memoriesPopup" style="display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:100%;height:150%;background:rgba(255,182,193,0.98);border-radius:22px;z-index:20;animation:fadeIn 0.7s;">
+        <div style="font-size:1.3rem;font-weight:bold;text-align:center;margin-bottom:8px;color:#ff4d6d;">Memories</div>
+        <div style="background:#fff;border-radius:10px;box-shadow:0 2px 8px #e88ca7;padding:24px 18px 18px 18px;margin-bottom:12px;width:90%;min-height:120px;text-align:left;font-size:1.05rem;position:relative;z-index:4;">
+          <div style="font-weight:bold;font-size:1.1rem;margin-bottom:6px;"><center>Sweetest Memory</center></div>
+          <center><img src="6.jpg" alt="Envelope" class="envelope-img" style="width:50%;height:40%;object-fit:contain;z-index:1;"></center>
+          <div style="line-height:1.6;">
+            รูปภาพและความทรงจำดีๆ ของเราจะอยู่ในใจเสมอ<br>
+            ขอบคุณที่อยู่ข้างกันในทุกช่วงเวลา<br>
+            รักมากที่สุดเลยนะ ♥
+          </div>
+        </div>
+        <button id="closeMemories" style="margin-top:8px;padding:8px 28px;background:#ff4d6d;color:#fff;border:none;border-radius:20px;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e88ca7;transition:background 0.2s;">✖ Close</button>
+      </div>
+      <div class="letter-content" id="letterContent" style="display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(255,182,193,0.98);border-radius:22px;z-index:10;animation:fadeIn 0.7s;">
+        <div style="font-size:1.3rem;font-weight:bold;text-align:center;margin-bottom:8px;color:#ff4d6d;">I LOVE YOU !</div>
+        <div class="paper" style="background:#fff;border-radius:10px;box-shadow:0 2px 8px #e88ca7;padding:24px 18px 18px 18px;margin-bottom:12px;width:90%;min-height:180px;text-align:left;font-size:1.05rem;position:relative;z-index:4;transform:rotate(-3deg);">
+          <div style="font-weight:bold;font-size:1.1rem;margin-bottom:6px;">Happy Birthday</div>
+          <div style="line-height:1.6;">
+            ขอขอบคุณสำหรับช่วงเวลาน่ารักและอบอุ่น<br>
+            ขอบคุณที่เป็นรอยยิ้มที่ดีที่สุดของเค้าเสมอ<br>
+            ดีใจมากที่เราได้เจอกันในชีวิตนี้นะ<br>
+            ขอบคุณสำหรับความรักที่ให้กันตลอดมา<br>
+            ไม่ว่าจะสุขหรือทุกข์ก็จะอยู่ข้างๆกันเสมอ<br>
+          </div>
+        </div>
+        <button class="close-btn" id="closeBtn" style="margin-top:8px;padding:8px 28px;background:#ff4d6d;color:#fff;border:none;border-radius:20px;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e88ca7;transition:background 0.2s;">✖ Close</button>
+      </div>
+      <div style="font-size:0.8rem;color:#fff;opacity:0.7;margin-top:18px;">( Made with Carrd )</div>
+    </div>
+  </div>
+  <script>
+    // Message popup logic
+    const messageBtn = document.getElementById('messageBtn');
+    const messagePopup = document.getElementById('messagePopup');
+    const closeMessage = document.getElementById('closeMessage');
+    messageBtn.addEventListener('click', function() {
+      messagePopup.style.display = 'flex';
+    });
+    closeMessage.addEventListener('click', function() {
+      messagePopup.style.display = 'none';
+    });
+    // Music popup logic
+    const musicBtn = document.getElementById('musicBtn');
+    const musicPopup = document.getElementById('musicPopup');
+    const closeMusic = document.getElementById('closeMusic');
+    musicBtn.addEventListener('click', function() {
+      musicPopup.style.display = 'flex';
+    });
+    closeMusic.addEventListener('click', function() {
+      musicPopup.style.display = 'none';
+      const audio = document.getElementById('audioPlayer');
+      if(audio) { audio.pause(); audio.currentTime = 0; }
+    });
+    // Memories popup logic
+    const memoriesBtn = document.getElementById('memoriesBtn');
+    const memoriesPopup = document.getElementById('memoriesPopup');
+    const closeMemories = document.getElementById('closeMemories');
+    memoriesBtn.addEventListener('click', function() {
+      memoriesPopup.style.display = 'flex';
+    });
+    closeMemories.addEventListener('click', function() {
+      memoriesPopup.style.display = 'none';
+    });
+    // Envelope popup logic
+    const envelope = document.getElementById('envelope');
+    const readBtn = document.getElementById('readBtn');
+    const letterContent = document.getElementById('letterContent');
+    const closeBtn = document.getElementById('closeBtn');
+    function openLetter() {
+      envelope.classList.remove('closed');
+      envelope.classList.add('opened');
+      letterContent.style.display = 'flex';
+      readBtn.style.display = 'none';
+    }
+    function closeLetter() {
+      envelope.classList.remove('opened');
+      envelope.classList.add('closed');
+      letterContent.style.display = 'none';
+      readBtn.style.display = '';
+    }
+    readBtn.addEventListener('click', openLetter);
+    envelope.addEventListener('click', openLetter);
+    closeBtn.addEventListener('click', closeLetter);
+  </script>
+</body>

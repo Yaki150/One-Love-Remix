@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday's Lock</title>
+  <link rel="stylesheet" href="birthday-lock.css">
+</head>
+<body class="birthday-lock-bg">
+  <div class="birthday-lock-container">
+    <div class="photo-strip">
+      <img src="1.jpg" alt="photo1">
+      <img src="2.jpg" alt="photo2">
+      <img src="3.jpg" alt="photo3">
+      <img src="4.jpg" alt="photo4">
+    </div>
+    <div class="lock-panel">
+      <div class="lock-icon">🎀</div>
+      <h2 class="lock-title">Birthday's Lock</h2>
+      <div class="lock-label">วันเกิดวันแฟน</div>
+      <input type="password" class="lock-input" id="lockInput" placeholder=" " readonly>
+      <div class="lock-keypad">
+        <button class="lock-key" data-num="1">1</button>
+        <button class="lock-key" data-num="2">2</button>
+        <button class="lock-key" data-num="3">3</button>
+        <button class="lock-key" data-num="4">4</button>
+        <button class="lock-key" data-num="5">5</button>
+        <button class="lock-key" data-num="6">6</button>
+        <button class="lock-key" data-num="7">7</button>
+        <button class="lock-key" data-num="8">8</button>
+        <button class="lock-key" data-num="9">9</button>
+        <button class="lock-key empty"></button>
+        <button class="lock-key" data-num="0">0</button>
+        <button class="lock-key del" id="lockDel">🗑</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById('lockInput');
+    const keys = document.querySelectorAll('.lock-key[data-num]');
+    const del = document.getElementById('lockDel');
+    let code = '';
+    keys.forEach(btn => {
+      btn.onclick = function() {
+        if(code.length < 6) {
+          code += btn.dataset.num;
+          input.value = '🔒'.repeat(code.length);
+        }
+      }
+    });
+    del.onclick = function() {
+      code = code.slice(0,-1);
+      input.value = '🔒'.repeat(code.length);
+    };
+    // ตัวอย่าง: รหัส 6 หลัก 021051
+    input.addEventListener('input', function() {
+      if(code.length === 6) {
+        if(code === '021051') {
+          alert('ปลดล็อกสำเร็จ!');
+        } else {
+          input.classList.add('wrong');
+          setTimeout(()=>{
+            input.classList.remove('wrong');
+            code = '';
+            input.value = '';
+          }, 800);
+        }
+      }
+    });
+    // ตรวจสอบรหัสเมื่อครบ 6 หลัก
+    setInterval(()=>{
+      if(code.length === 6) {
+        if(code === '021051') {
+          window.location.href = 'ques.html';
+        } else {
+          input.classList.add('wrong');
+          setTimeout(()=>{
+            input.classList.remove('wrong');
+            code = '';
+            input.value = '';
+          }, 800);
+        }
+      }
+    }, 200);
+  </script>
+</body>
+</html>

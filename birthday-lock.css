@@ -1,0 +1,137 @@
+body.birthday-lock-bg {
+  min-height: 100vh;
+  background: #f9f6f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', 'Noto Sans Thai', Arial, sans-serif;
+}
+.birthday-lock-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  width: 100vw;
+  min-height: 100vh;
+}
+.photo-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  padding: 18px 8px;
+  align-items: center;
+}
+.photo-strip img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #ffb6d5;
+  background: #eee;
+}
+.lock-panel {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px #ffb6d5, 0 0 0 #fff;
+  padding: 40px 36px 32px 36px;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.lock-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+.lock-title {
+  font-size: 2rem;
+  color: #d6006e;
+  margin-bottom: 8px;
+  font-weight: bold;
+  text-align: center;
+}
+.lock-label {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.lock-input {
+  width: 100%;
+  font-size: 1.5rem;
+  padding: 12px 18px;
+  border: 2px solid #ffb6d5;
+  border-radius: 12px;
+  background: #fff0fa;
+  color: #d6006e;
+  text-align: center;
+  margin-bottom: 18px;
+  outline: none;
+  letter-spacing: 8px;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(255,105,180,0.10);
+  transition: border 0.18s, background 0.18s, color 0.18s;
+}
+.lock-input.wrong {
+  border: 2px solid #ff3b6a;
+  background: #ffe4ef;
+  color: #ff3b6a;
+}
+.lock-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 240px;
+  margin: 0 auto;
+}
+.lock-key {
+  padding: 18px 0;
+  background: #fff0fa;
+  border: 2px solid #ffb6d5;
+  border-radius: 12px;
+  color: #d6006e;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border 0.18s;
+}
+.lock-key:hover, .lock-key:active {
+  background: #ffb6d5;
+  color: #fff;
+  border: 2px solid #ff69b4;
+}
+.lock-key.del {
+  background: #ffe4ef;
+  color: #b8004c;
+  border: 2px solid #ff69b4;
+  font-size: 1.1rem;
+  border-radius: 24px;
+  grid-column: 3 / span 1;
+}
+.lock-key.empty {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .birthday-lock-container {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .photo-strip img {
+    width: 90px;
+    height: 90px;
+  }
+  .lock-panel {
+    min-width: 220px;
+    padding: 24px 8px 18px 8px;
+  }
+  .lock-keypad {
+    width: 160px;
+  }
+}
